@@ -113,7 +113,7 @@ class General extends Component
 
     public bool $gitPollingEnabled = false;
 
-    public int $gitPollingInterval = 5;
+    public int $gitPollingInterval = 1;
 
     public string $redirect;
 
@@ -449,7 +449,7 @@ class General extends Component
             $this->httpBasicAuthPassword = $this->application->http_basic_auth_password;
             $this->watchPaths = $this->application->watch_paths;
             $this->gitPollingEnabled = (bool) $this->application->git_polling_enabled;
-            $this->gitPollingInterval = (int) ($this->application->git_polling_interval ?: 5);
+            $this->gitPollingInterval = (int) ($this->application->git_polling_interval ?: 1);
             $this->redirect = $this->application->redirect;
 
             // Application settings properties

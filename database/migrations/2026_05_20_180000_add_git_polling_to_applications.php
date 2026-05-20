@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::table('applications', function (Blueprint $table) {
             $table->boolean('git_polling_enabled')->default(false);
-            $table->unsignedInteger('git_polling_interval')->default(5);
+            $table->unsignedInteger('git_polling_interval')->default(1);
             $table->string('last_polled_commit')->nullable();
             $table->timestamp('last_polled_at')->nullable();
         });

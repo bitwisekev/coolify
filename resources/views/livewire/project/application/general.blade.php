@@ -329,7 +329,7 @@
                                             id="gitPollingEnabled" label="Poll for Git Changes" />
                                         <x-forms.input type="number" min="1" max="60"
                                             helper="How often (in minutes) to check GitHub for new commits. Range 1–60."
-                                            placeholder="5" id="gitPollingInterval" label="Polling Interval (minutes)"
+                                            placeholder="1" id="gitPollingInterval" label="Polling Interval (minutes)"
                                             x-bind:disabled="shouldDisable()" />
                                     </div>
                                 @endif
@@ -394,7 +394,7 @@
                                         id="gitPollingEnabled" label="Poll for Git Changes" />
                                     <x-forms.input type="number" min="1" max="60"
                                         helper="How often (in minutes) to check GitHub for new commits. Range 1–60."
-                                        placeholder="5" id="gitPollingInterval" label="Polling Interval (minutes)"
+                                        placeholder="1" id="gitPollingInterval" label="Polling Interval (minutes)"
                                         x-bind:disabled="!canUpdate" />
                                 </div>
                             @endif
