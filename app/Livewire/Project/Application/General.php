@@ -111,6 +111,10 @@ class General extends Component
 
     public ?string $watchPaths = null;
 
+    public bool $gitPollingEnabled = false;
+
+    public int $gitPollingInterval = 5;
+
     public string $redirect;
 
     public $customLabels;
@@ -183,6 +187,8 @@ class General extends Component
             'httpBasicAuthUsername' => 'string|nullable',
             'httpBasicAuthPassword' => 'string|nullable',
             'watchPaths' => 'nullable',
+            'gitPollingEnabled' => 'boolean|required',
+            'gitPollingInterval' => 'integer|min:1|max:60',
             'redirect' => 'string|required',
         ];
     }
@@ -271,6 +277,8 @@ class General extends Component
         'isContainerLabelReadonlyEnabled' => 'Is container label readonly',
         'isPreserveRepositoryEnabled' => 'Is preserve repository enabled',
         'watchPaths' => 'Watch paths',
+        'gitPollingEnabled' => 'Git polling enabled',
+        'gitPollingInterval' => 'Git polling interval',
         'redirect' => 'Redirect',
     ];
 
@@ -388,6 +396,8 @@ class General extends Component
             $this->application->http_basic_auth_username = $this->httpBasicAuthUsername;
             $this->application->http_basic_auth_password = $this->httpBasicAuthPassword;
             $this->application->watch_paths = $this->watchPaths;
+            $this->application->git_polling_enabled = $this->gitPollingEnabled;
+            $this->application->git_polling_interval = max(1, min(60, (int) $this->gitPollingInterval));
             $this->application->redirect = $this->redirect;
 
             // Application settings properties
@@ -438,6 +448,8 @@ class General extends Component
             $this->httpBasicAuthUsername = $this->application->http_basic_auth_username;
             $this->httpBasicAuthPassword = $this->application->http_basic_auth_password;
             $this->watchPaths = $this->application->watch_paths;
+            $this->gitPollingEnabled = (bool) $this->application->git_polling_enabled;
+            $this->gitPollingInterval = (int) ($this->application->git_polling_interval ?: 5);
             $this->redirect = $this->application->redirect;
 
             // Application settings properties

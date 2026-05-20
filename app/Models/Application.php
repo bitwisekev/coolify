@@ -214,6 +214,10 @@ class Application extends BaseModel
         'source_type',
         'repository_project_id',
         'private_key_id',
+        'git_polling_enabled',
+        'git_polling_interval',
+        'last_polled_commit',
+        'last_polled_at',
     ];
 
     protected $appends = ['server_status'];
@@ -228,6 +232,9 @@ class Application extends BaseModel
             'manual_webhook_secret_gitea' => 'encrypted',
             'restart_count' => 'integer',
             'last_restart_at' => 'datetime',
+            'git_polling_enabled' => 'boolean',
+            'git_polling_interval' => 'integer',
+            'last_polled_at' => 'datetime',
         ];
     }
 

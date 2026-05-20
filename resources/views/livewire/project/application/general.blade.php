@@ -323,6 +323,15 @@
                                             placeholder="services/api/**" id="watchPaths" label="Watch Paths"
                                             x-bind:disabled="shouldDisable()" />
                                     </div>
+                                    <div class="flex flex-col gap-2 pt-4 xl:flex-row">
+                                        <x-forms.checkbox instantSave
+                                            helper="Periodically poll GitHub for new commits and trigger a deployment when the configured branch advances. Useful when GitHub cannot reach this Coolify instance for webhooks."
+                                            id="gitPollingEnabled" label="Poll for Git Changes" />
+                                        <x-forms.input type="number" min="1" max="60"
+                                            helper="How often (in minutes) to check GitHub for new commits. Range 1–60."
+                                            placeholder="5" id="gitPollingInterval" label="Polling Interval (minutes)"
+                                            x-bind:disabled="shouldDisable()" />
+                                    </div>
                                 @endif
                             </div>
                         @else
@@ -377,6 +386,15 @@
                                     <x-forms.textarea
                                         helper="Order-based pattern matching to filter Git webhook deployments. Supports wildcards (*, **, ?) and negation (!). Last matching pattern wins."
                                         placeholder="src/pages/**" id="watchPaths" label="Watch Paths"
+                                        x-bind:disabled="!canUpdate" />
+                                </div>
+                                <div class="flex flex-col gap-2 pb-4 xl:flex-row">
+                                    <x-forms.checkbox instantSave
+                                        helper="Periodically poll GitHub for new commits and trigger a deployment when the configured branch advances. Useful when GitHub cannot reach this Coolify instance for webhooks."
+                                        id="gitPollingEnabled" label="Poll for Git Changes" />
+                                    <x-forms.input type="number" min="1" max="60"
+                                        helper="How often (in minutes) to check GitHub for new commits. Range 1–60."
+                                        placeholder="5" id="gitPollingInterval" label="Polling Interval (minutes)"
                                         x-bind:disabled="!canUpdate" />
                                 </div>
                             @endif
