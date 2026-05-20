@@ -324,7 +324,7 @@
                                             x-bind:disabled="shouldDisable()" />
                                     </div>
                                     <div class="flex flex-col gap-2 pt-4 xl:flex-row">
-                                        <x-forms.checkbox instantSave
+                                        <x-forms.checkbox instantSave="instantSavePolling"
                                             helper="Periodically poll GitHub for new commits and trigger a deployment when the configured branch advances. Useful when GitHub cannot reach this Coolify instance for webhooks."
                                             id="gitPollingEnabled" label="Poll for Git Changes" />
                                         <x-forms.input type="number" min="1" max="60"
@@ -389,7 +389,7 @@
                                         x-bind:disabled="!canUpdate" />
                                 </div>
                                 <div class="flex flex-col gap-2 pb-4 xl:flex-row">
-                                    <x-forms.checkbox instantSave
+                                    <x-forms.checkbox instantSave="instantSavePolling"
                                         helper="Periodically poll GitHub for new commits and trigger a deployment when the configured branch advances. Useful when GitHub cannot reach this Coolify instance for webhooks."
                                         id="gitPollingEnabled" label="Poll for Git Changes" />
                                     <x-forms.input type="number" min="1" max="60"

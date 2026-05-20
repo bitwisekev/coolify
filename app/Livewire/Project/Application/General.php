@@ -507,6 +507,26 @@ class General extends Component
         }
     }
 
+    public function instantSavePolling()
+    {
+        try {
+            $this->authorize('update', $this->application);
+
+            $this->validate([
+                'gitPollingEnabled' => 'boolean',
+                'gitPollingInterval' => 'integer|min:1|max:60',
+            ]);
+
+            $this->application->git_polling_enabled = (bool) $this->gitPollingEnabled;
+            $this->application->git_polling_interval = max(1, min(60, (int) $this->gitPollingInterval));
+            $this->application->save();
+
+            $this->dispatch('success', 'Polling settings saved.');
+        } catch (\Throwable $e) {
+            return handleError($e, $this);
+        }
+    }
+
     public function loadComposeFile($isInit = false, $showToast = true, ?string $restoreBaseDirectory = null, ?string $restoreDockerComposeLocation = null)
     {
         try {
